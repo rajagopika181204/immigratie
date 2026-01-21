@@ -1,0 +1,237 @@
+/* =========================
+   GLOBAL
+========================= */
+.navbar-wrapper {
+    overflow-x: hidden;
+    width: 100%;
+    font-family: Arial, sans-serif;
+}
+
+/* =========================
+   ROW 1
+========================= */
+.row-one {
+    background: #07407d;
+    color: #ffffff;
+}
+
+/* ---------- Row 1 : Line 1 ---------- */
+.row-one-top {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 40px;
+    font-size: 17px;
+}
+
+/* | separator between items */
+.row-one-top span {
+    position: relative;
+    padding: 0 10px;
+}
+
+.row-one-top span:not(:last-child)::after {
+    position: absolute;
+    right: -12px;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* Icons before text */
+.info-icon {
+    margin-right: 6px;
+    font-size: 14px;
+    vertical-align: middle;
+    opacity: 0.85;
+}
+
+/* ---------- Row 1 : Line 2 ---------- */
+.row-one-bottom {
+    display: flex;
+    justify-content: center;
+    padding: 10px 40px 18px;
+}
+
+/* Icons + search as ONE unit */
+.center-group {
+    display: flex;
+    align-items: center;
+}
+
+/* Social icons */
+.social-icons {
+    display: flex;
+    gap: 16px;
+}
+
+/* Separator BETWEEN icons & search */
+.social-icons::after {
+    content: "|";
+    /* ✅ FIXED */
+    margin: 0 22px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 22px;
+    display: inline-block;
+}
+
+/* Icon links */
+.social-icons a {
+    color: #ffffff;
+    opacity: 0.75;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.social-icons a:hover {
+    opacity: 1;
+    transform: scale(1.15);
+}
+
+/* Search box */
+.search-box {
+    display: flex;
+    align-items: center;
+}
+
+/* Invisible search input */
+.search-box input {
+    width: 200px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-size: 18px;
+    padding: 10px 4px;
+}
+
+/* Placeholder */
+.search-box input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+    transition: color 0.2s ease;
+}
+
+.search-box input:focus::placeholder {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* =========================
+   ROW 2
+========================= */
+/* Default row-two */
+/* ROW TWO DEFAULT */
+.row-two {
+    position: relative;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 24px 40px;
+    background: #f8f9fb;
+    transition:
+        all 0.35s ease,
+        box-shadow 0.35s ease;
+    z-index: 50;
+}
+
+/* STICKY STATE */
+.row-two.sticky {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 24px 40px;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    animation: slideDown 1s ease;
+}
+
+/* Logo smooth resize */
+.logo-img {
+    height: 42px;
+    transition: height 0.3s ease;
+}
+
+.row-two.sticky .logo-img {
+    height: 40px;
+}
+
+/* Slide-down animation */
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+
+
+/* Logo */
+.logo {
+    font-size: 15px;
+    font-weight: 500;
+    color: #0b1c39;
+}
+
+/* Center navigation */
+.nav-links {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links li {
+    cursor: pointer;
+    font-weight: 500;
+    color: #0b1c39;
+}
+
+/* CTA */
+.apply-btn {
+    background: #0b1c39;
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    cursor: pointer;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+
+    /* Stack row-one-top */
+    .row-one-top {
+        flex-direction: column;
+        gap: 6px;
+        text-align: center;
+    }
+
+    .row-one-top span::after {
+        content: none;
+    }
+
+    /* Stack icons & search */
+    .center-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    /* Hide | separator on mobile */
+    .social-icons::after {
+        content: none;
+    }
+
+    .search-box input {
+        text-align: center;
+    }
+
+    /* Hide nav links for hamburger */
+    .nav-links {
+        display: none;
+    }
+}
