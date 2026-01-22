@@ -71,14 +71,15 @@ const Header = () => {
         </div>
 
         <ul className="nav-links">
-          <li>Home</li>
-          <li>About</li>
-          <li>Coaching</li>
-          <li>Countries</li>
-          <li>Visa</li>
-          <li>Blog</li>
-          <li>Contact</li>
-        </ul>
+  <li><a href="/">Home</a></li>
+  <li><a href="/about">About</a></li>  {/* Add this */}
+  <li>Coaching</li>
+  <li>Countries</li>
+  <li>Visa</li>
+  <li>Blog</li>
+  <li>Contact</li>
+</ul>
+
       </nav>
 
 
